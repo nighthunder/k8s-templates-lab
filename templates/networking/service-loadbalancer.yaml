@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-loadbalancer
+  namespace: default
+  labels:
+    app: myapp
+  annotations:
+    # TODO: adicionar annotations do cloud provider se necessário
+    # service.beta.kubernetes.io/aws-load-balancer-type: "nlb"
+spec:
+  type: LoadBalancer
+  selector:
+    app: myapp
+  ports:
+    - port: 80
+      targetPort: http
+      protocol: TCP
+      name: http

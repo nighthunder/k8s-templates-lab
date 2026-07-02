@@ -1,0 +1,12 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: fast-ssd
+  labels:
+    app: myapp
+provisioner: kubernetes.io/no-provisioner  # TODO: usar provisioner do cloud (ebs.csi.aws.com, etc.)
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Delete
+allowVolumeExpansion: true
+parameters:
+  type: gp3  # TODO: ajustar conforme o provider

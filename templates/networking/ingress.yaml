@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ingress
+  namespace: default
+  labels:
+    app: myapp
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    # TODO: ajustar annotations conforme o Ingress Controller
+spec:
+  ingressClassName: nginx  # TODO: ajustar (nginx, traefik, etc.)
+  rules:
+    - host: app.example.com  # TODO: substituir pelo seu domínio
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app-service
+                port:
+                  number: 80
+  # tls:
+  #   - hosts:
+  #       - app.example.com
+  #     secretName: app-tls
